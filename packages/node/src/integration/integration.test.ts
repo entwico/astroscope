@@ -409,6 +409,7 @@ describe('runtime options', () => {
       bodySizeLimit: 0,
       shutdownTimeout: 500,
       keepAliveTimeout: 61_000,
+      warmup: true,
       redactedQueryParams: ['token'],
       health: { host: '127.0.0.1', port: 9091, paths: { live: '/alive' } },
       logging: { exclude: [{ pattern: /^\/internal\// }], extended: true },
@@ -417,10 +418,11 @@ describe('runtime options', () => {
   });
 
   test('disabled features are carried as false', () => {
-    expect(loadRuntimeOptions({ health: false, logging: false, telemetry: false })).toMatchObject({
+    expect(loadRuntimeOptions({ health: false, logging: false, telemetry: false, warmup: false })).toMatchObject({
       health: false,
       logging: false,
       telemetry: false,
+      warmup: false,
     });
   });
 });

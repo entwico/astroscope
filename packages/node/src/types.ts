@@ -156,6 +156,17 @@ export interface NodeOptions {
   islands?: false | undefined;
 
   /**
+   * Module warmup: every page, the middleware, the actions and the session
+   * driver are imported before the port opens, so no request pays an import and
+   * a module that cannot be imported fails the boot instead of its first
+   * request. Set to `false` to load each module on its first request instead:
+   * the server is ready sooner and holds only the modules that were asked for,
+   * at the price of a slower first hit per route and of an import error that
+   * surfaces only when that route is requested.
+   */
+  warmup?: false | undefined;
+
+  /**
    * On-demand image processing (`astro:assets` through the `/_image`
    * endpoint). `'auto'`: enabled only when the astro config sets an
    * `image.service` other than astro's default sharp (an explicit
@@ -218,6 +229,7 @@ export interface RuntimeOptions {
   bodySizeLimit: number;
   shutdownTimeout: number;
   keepAliveTimeout: number;
+  warmup: boolean;
   redactedQueryParams: string[];
   health: false | { host?: string | undefined; port?: number | undefined; paths?: HealthProbePaths | undefined };
   logging: false | { exclude: ExcludePattern[]; extended: boolean };

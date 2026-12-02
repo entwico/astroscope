@@ -143,9 +143,12 @@ export async function startServer(overrides?: {
   // starts in parallel with the boot startup, awaited before listen. resolves
   // to the failure (if any) instead of rejecting, so a warmup error landing
   // before the join below is never seen as an unhandled rejection
-  const warmupStartedAt = performance.now();
-  const warmupSpan = startSpan('warmup', { parent: startup.context });
   const settleWarmup = async (): Promise<unknown> => {
+    if (!runtimeOptions.warmup) return undefined;
+
+    const warmupStartedAt = performance.now();
+    const warmupSpan = startSpan('warmup', { parent: startup.context });
+
     try {
       await warmupModules();
     } catch (error) {
@@ -225,7 +228,8 @@ export async function startServer(overrides?: {
   const client = resolveClientDir(runtimeOptions, import.meta.url);
   const appHandler = createAppHandler(app, runtimeOptions, client);
   const staticHandler = createStaticHandler(app, client);
-  // the warmup already imported the actions module, this only reads its registry
+  // the warmup already imported the actions module, this only reads its registry;
+  // without warmup this is its one eager import, the metric labels need the names
   const actionsModule = await app.manifest.actions?.();
   const actions = collectActionNames(actionsModule?.server);
   const instrument = createRequestInstrumentation({

@@ -265,6 +265,7 @@ export default function node(options: NodeOptions = {}): AstroIntegration {
                       bodySizeLimit: options.bodySizeLimit ?? DEFAULT_BODY_SIZE_LIMIT,
                       shutdownTimeout: options.shutdownTimeout ?? 10_000,
                       keepAliveTimeout: options.keepAliveTimeout ?? 120_000,
+                      warmup: options.warmup !== false,
                       redactedQueryParams,
                       health: healthOptions
                         ? {

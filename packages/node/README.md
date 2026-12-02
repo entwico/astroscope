@@ -5,7 +5,7 @@ Opinionated, cloud-friendly Node adapter for Astro: boot lifecycle, health probe
 ## What it does
 
 - **Boot lifecycle** — `onStartup` runs before the port opens, `onShutdown` after in-flight requests drain (`src/boot.ts`)
-- **Warmup** — pages, middleware and actions are loaded before the port opens
+- **Warmup** — pages, middleware and actions are loaded before the port opens; `node({ warmup: false })` loads each on its first request instead
 - **Health probes** — Kubernetes-style liveness/readiness on a separate port, with registrable checks
 - **Request logging** — pino: real status code, response size, ttfb, aborted connections, static responses included
 - **Telemetry** — OpenTelemetry NodeSDK, undici fetch instrumentation, runtime + host metrics, Prometheus reader
