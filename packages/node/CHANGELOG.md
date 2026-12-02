@@ -1,5 +1,11 @@
 # @astroscope/node
 
+## 5.1.0
+
+### Minor Changes
+
+- a77bc80: warmup can be disabled via option
+
 ## 5.0.3
 
 ### Patch Changes
